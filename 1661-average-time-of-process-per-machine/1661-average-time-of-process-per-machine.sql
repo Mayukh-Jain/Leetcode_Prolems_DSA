@@ -1,4 +1,10 @@
 # Write your MySQL query statement below
-select s.machine_id , ROUND(AVG(e.timestamp-s.timestamp),3) AS processing_time
-FROM Activity as s JOIN Activity as e On s.process_id=e.process_id AND s.activity_type="start" and e.activity_type="end" and s.machine_id=e.machine_id
-Group By s.machine_id
+SELECT 
+    a1.machine_id,
+    ROUND(AVG(a2.timestamp-a1.timestamp),3) AS processing_time
+FROM Activity a1, Activity a2
+WHERE a1.activity_type='start'
+    AND a2.activity_type='end'
+    AND a1.process_id=a2.process_id
+    AND a1.machine_id=a2.machine_id
+GROUP BY a1.machine_id;
